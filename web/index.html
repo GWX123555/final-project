@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P4 图文检索 · CLIP Multimodal Search</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">CLIP</span>
+    <span class="brand-text">图文互搜 <em>Multimodal Retrieval</em></span>
+  </div>
+  <div class="tag">Project 4 · OpenCLIP ViT-B-32 · 10 demo images</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>用文字找图，用图片找文字</h1>
+    <p>输入一句话检索最相关的图片，或上传一张图片找到它的说明文字。由纯 NumPy 实现的双塔编码器驱动。</p>
+  </section>
+
+  <section class="searchbox">
+    <div class="tabs">
+      <button class="tab active" data-mode="text">文字搜图</button>
+      <button class="tab" data-mode="image">图片搜文</button>
+    </div>
+
+    <div id="text-panel" class="panel">
+      <div class="input-row">
+        <input id="q" type="text" placeholder="试试：a panda / a person riding a bicycle / ice cream" autocomplete="off">
+        <button id="search-btn" class="primary">搜索</button>
+      </div>
+      <div class="chips">
+        <span class="chip-label">示例</span>
+        <button class="chip">a panda</button>
+        <button class="chip">ice cream</button>
+        <button class="chip">a basketball player</button>
+        <button class="chip">art museum</button>
+      </div>
+    </div>
+
+    <div id="image-panel" class="panel hidden">
+      <label class="drop" id="drop">
+        <input id="file" type="file" accept="image/*" hidden>
+        <span class="drop-icon">＋</span>
+        <span class="drop-title">点击选择图片，或拖到这里</span>
+        <span class="drop-sub">上传后会编码成向量，与全部说明文字比对</span>
+      </label>
+      <div id="preview" class="preview hidden"></div>
+    </div>
+  </section>
+
+  <section id="status" class="status"></section>
+
+  <section id="results" class="results"></section>
+
+  <section id="gallery-section">
+    <div class="section-head">
+      <h2>浏览全部图片</h2>
+      <span class="hint">点任意图片，用图片本身作为查询</span>
+    </div>
+    <div id="gallery" class="gallery"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
